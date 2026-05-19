@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de Computadoras</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="contenedor-logos">
+        <img src="logo-izquierda.png" alt="Logo Institución Izquierda" class="logo-institucion">
+        <img src="logo-derecha.png" alt="Logo Institución Derecha" class="logo-institucion">
+    </div>
+
+    <div class="cuadro-titulo">
+        Arquitectura de Computadoras
+    </div>
+
+    <div class="grid-botones">
+        <button class="boton-info" onclick="mostrarContenido('unidad1', this)">Unidad 1</button>
+        <button class="boton-info" onclick="mostrarContenido('unidad2', this)">Unidad 2</button>
+        <button class="boton-info" onclick="mostrarContenido('unidad3', this)">Unidad 3</button>
+        <button class="boton-info" onclick="mostrarContenido('unidad4', this)">Unidad 4</button>
+        <button class="boton-info" onclick="mostrarContenido('unidad5', this)">Procesadores</button>
+        <button class="boton-info" onclick="mostrarContenido('unidad6', this)">Memorias y Gamas</button>
+        <button class="boton-info" onclick="mostrarContenido('practicas', this)">Prácticas</button>
+        <button class="boton-info" onclick="mostrarContenido('tareas', this)">Tareas</button>
+    </div>
+
+    <div class="contenedor-informacion">
+        <div id="pantalla-contenido">
+            <h2>Bienvenido</h2>
+            <p>Por favor, selecciona una unidad o sección de arriba para desplegar el temario y su información.<br>
+
+Página elaborada por la alumna Lizeth Allisol García Ramírez- Cuarto semestre, Ingeniería en Sistemas Computacionales del Instituto Tecnológico de Saltillo</p>
+        </div>
+    </div>
+
+    <script>
+        // Estructura de base de datos modular con subtemas expandibles
+        const baseDatos = {
+
+            unidad1: `<h2>Unidad 1: Arquitecturas de cómputo</h2>
+                <p>Haz clic en cada subtema para desplegar su contenido investigado:</p>
+                
+                <details class="acordeon">
+                    <summary class="titulo-subtema">1.1 Modelos de arquitecturas de cómputo</summary>
+                    <div class="contenido-subtema">
+                        <p>Los modelos de arquitecturas describen la estructura y el comportamiento de un sistema de cómputo a nivel de hardware. Dependiendo de cómo gestionan las instrucciones, los datos y los procesadores, se clasifican en los siguientes enfoques:</p>
+                        
+                        <h3>Modelos Clásicos</h3>
+                        <ul>
+                            <li><strong>Arquitectura Von Neumann:</strong> Se caracteriza por utilizar un único espacio de memoria física para almacenar tanto las instrucciones del programa como los datos. Esto genera el "cuello de botella de Von Neumann", ya que el procesador no puede leer una instrucción y escribir/leer un dato al mismo tiempo a través del mismo bus.</li>
+                            <li><strong>Arquitectura Harvard:</strong> Utiliza dos memorias físicas e independientes con buses separados: una memoria exclusiva para instrucciones y otra para datos. Esto permite que el CPU acceda a ambos de forma simultánea, aumentando la velocidad de ejecución.</li>
+                        </ul>
+
+                        <h3>Modelos Segmentados</h3>
+                        <p>La arquitectura segmentada (o <em>pipelining</em>) busca solapar la ejecución de instrucciones dividiendo el trabajo del procesador en varias etapas secuenciales independientes (como Captar, Decodificar, Ejecutar). <br>Funciona de manera similar a una línea de ensamblaje industrial: en lugar de esperar a que una instrucción termine por completo para iniciar la siguiente, el CPU procesa una instrucción diferente en cada etapa en el mismo ciclo de reloj, incrementando drásticamente el rendimiento general.</p>
+
+                        <h3>Modelos de Multiprocesamiento</h3>
+                        <p>Son sistemas que integran dos o más unidades centrales de procesamiento (CPUs o núcleos físicos) dentro de una sola computadora, compartiendo la memoria principal o comunicándose mediante redes internas. <br>Este modelo permite el procesamiento paralelo real, donde el sistema operativo distribuye diferentes hilos de ejecución o programas enteros entre los múltiples procesadores simultáneamente para resolver tareas complejas en una fracción del tiempo tradicional.</p>
+                        <div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.<br>
+                            • Tanenbaum, A. S. (2013). <em>Structured Computer Organization</em> (6th Edition). Pearson.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">1.2 Análisis de los componentes</summary>
+                    <div class="contenido-subtema">
+                        <h3>1.2.1 Arquitecturas</h3>
+                        <p>Las arquitecturas y los conjuntos de instrucciones se pueden clasificar considerando los siguientes aspectos clave:</p>
+                        <ul>
+                            <li><strong>Almacenamiento de operandos en la CPU:</strong> Define dónde se ubican los operandos aparte de la memoria principal.</li>
+                            <li><strong>Número de operandos explícitos por instrucción:</strong> Cuántos operandos se expresan en forma explícita en una instrucción típica. Normalmente son 0, 1, 2 y 3.</li>
+                            <li><strong>Posición del operando:</strong> Determina si cualquier operando puede estar en la memoria, o si deben estar algunos o todos en los registros internos de la CPU.</li>
+                            <li><strong>Operaciones:</strong> Qué operaciones específicas están disponibles en el conjunto de instrucciones del procesador.</li>
+                            <li><strong>Tipo y tamaño de operandos:</strong> Define la naturaleza de los datos y cómo se especifican dentro de la instrucción.</li>
+                        </ul>
+
+                        <h3>1.2.2 Unidad Central de Procesamiento (CPU)</h3>
+                        <p>Es el cerebro de la computadora encargado de interpretar y ejecutar las instrucciones de los programas. Su funcionamiento interno se divide en los siguientes componentes esenciales:</p>
+                        <ul>
+                            <li><strong>Unidad de Control (UC):</strong> Dirige el flujo de datos e instrucciones dentro del procesador. Se encarga de buscar las instrucciones en la memoria principal, decodificarlas y enviar señales al resto de los componentes para ejecutarlas.</li>
+                            <li><strong>Unidad Aritmético Lógica (ALU):</strong> Es el circuito encargado de realizar todas las operaciones matemáticas fundamentales (sumas, restas) y operaciones lógicas binarias (AND, OR, NOT).</li>
+                            <li><strong>Registros:</strong> Pequeñas celdas de memoria de alta velocidad ubicadas dentro del propio procesador. Almacenan datos temporales, instrucciones y direcciones de memoria que se necesitan de manera inmediata.</li>
+                            <li><strong>Buses:</strong> Canales o líneas de comunicación físicas que permiten transferir bits de información (datos, direcciones o señales de control) entre la CPU y los demás periféricos o componentes del sistema.</li>
+                            <li><strong>Memoria:</strong> Almacenamiento básico del sistema donde se alojan los programas mientras están en ejecución. La CPU se comunica constantemente con ella para leer instrucciones y guardar los resultados del procesamiento.</li>
+                        </ul>
+                        <div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.<br>
+                            • Tanenbaum, A. S. (2013). <em>Structured Computer Organization</em> (6th Edition). Pearson.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">1.3 Memoria Principal</summary>
+                    <div class="contenido-subtema">
+                        <p>Es el bloque de almacenamiento con el que interactúa directamente el procesador para ejecutar programas. Las tecnologías esenciales del sistema de memoria son:</p>
+                        <ul>
+                            <li><strong>Memoria ROM (Read Only Memory):</strong> Memoria no volátil de solo lectura que almacena el firmware inicial del sistema (como la BIOS o UEFI) necesario para el arranque del equipo.</li>
+                            <li><strong>Memoria RAM (Random Access Memory):</strong> Memoria volátil de acceso rápido donde se cargan temporalmente el sistema operativo y las aplicaciones en ejecución para que el CPU las procese.</li>
+                            <li><strong>Memoria Caché:</strong> Memoria de acceso ultra rápido integrada directamente en el procesador (o muy cerca de él). Almacena copias de los datos de la RAM que se usan con más frecuencia para reducir el tiempo de espera del CPU. Se divide en una estructura jerárquica de niveles:
+                                <ul>
+                                    <li><em>Caché L1:</em> La más rápida y pequeña, integrada dentro de cada núcleo.</li>
+                                    <li><em>Caché L2:</em> Más grande que L1 pero un poco más lenta, dedicada a cada núcleo o compartida.</li>
+                                    <li><em>Caché L3:</em> La más grande y lenta de las tres, compartida por todos los núcleos del procesador.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.<br>
+                            • Tanenbaum, A. S. (2013). <em>Structured Computer Organization</em> (6th Edition). Pearson.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">1.4 Módulos entrada/salida</summary>
+                    <div class="contenido-subtema">
+                        <p>La CPU y la memoria no pueden conectarse de manera directa a los periféricos (teclados, monitores) debido a diferencias en velocidades y formatos de datos. Para solucionar esto, existen los módulos de Entrada/Salida (E/S).<br>Estos módulos actúan como intermediarios y gestionan la comunicación mediante tres técnicas tradicionales:</p>
+                        <ul>
+                            <li><strong>E/S Programada:</strong> El CPU tiene el control absoluto y monitorea constantemente el estado del periférico hasta que termine. Desperdicia mucho tiempo de procesamiento.</li>
+                            <li><strong>E/S por Interrupciones:</strong> El CPU emite la orden al módulo y sigue haciendo otras tareas. Cuando el periférico está listo, el módulo interrumpe al CPU para que procese los datos.</li>
+                            <li><strong>Acceso Directo a Memoria (DMA):</strong> Técnica avanzada para transferir grandes volúmenes de información sin saturar al procesador.</li>
+                        </ul>
+                        <div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.<br>
+                            • Tanenbaum, A. S. (2013). <em>Structured Computer Organization</em> (6th Edition). Pearson.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">1.5 Acceso Directo a Memoria (DMA)</summary>
+                    <div class="contenido-subtema">
+                        <p>El Acceso Directo a Memoria (DMA, Direct Memory Access) es un módulo especializado de hardware que permite a los periféricos de alta velocidad (como discos duros o tarjetas de red) transferir datos directamente hacia o desde la memoria RAM.<br>Este proceso se ejecuta liberando por completo al procesador principal de la tarea de mover bloque por bloque de información, lo que optimiza drásticamente el rendimiento general del sistema.</p>
+                        <div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.<br>
+                            • Tanenbaum, A. S. (2013). <em>Structured Computer Organization</em> (6th Edition). Pearson.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">1.6 Buses</summary>
+                    <div class="contenido-subtema">
+                        <p>Un bus es una trayectoria de comunicación física que conecta dos o más dispositivos del sistema de cómputo para la transferencia de información binaria.</p>
+                        
+                        <h3>1.6.1 Estructura del Bus del Sistema</h3>
+                        <p>El bus que interconecta los componentes principales (CPU, memoria, E/S) es un conjunto de conductores eléctricos divididos en tres tipos de líneas de transmisión:</p>
+                        <ul>
+                            <li><strong>Líneas de Datos (Bus de Datos):</strong> Transporta los datos o instrucciones reales entre los módulos. Su ancho (ej. 32 o 64 bits) determina cuántos bits se pueden transmitir simultáneamente.</li>
+                            <li><strong>Líneas de Direcciones (Bus de Direcciones):</strong> Se utiliza para designar la fuente o el destino de los datos situados en el bus de datos (por ejemplo, una celda de memoria RAM específica). Su tamaño define la capacidad máxima de memoria direccionable del sistema.</li>
+                            <li><strong>Líneas de Control (Bus de Control):</strong> Transmite señales de temporización y órdenes de comando para controlar el acceso y uso de las líneas de datos y direcciones (ej. señales de lectura/escritura de memoria, peticiones de interrupción y sincronización de reloj).</li>
+                        </ul>
+
+                        <h3>1.6.2 Jerarquía de Buses (Arquitectura de Buses Múltiples)</h3>
+                        <p>Si todos los componentes se conectaran a un único bus, el sistema se saturaría de tráfico provocando cuellos de botella. Por ello, las computadoras organizan los buses en una estructura jerárquica:</p>
+                        <ul>
+                            <li><strong>Bus Local:</strong> Conecta directamente el procesador con la memoria caché y controladores de memoria locales. Trabaja a la máxima velocidad del procesador.</li>
+                            <li><strong>Bus del Sistema (Bus Principal):</strong> Interconecta el controlador de memoria con la memoria RAM principal y los chips del sistema o puente de interconexión.</li>
+                            <li><strong>Buses de Expansión (Periféricos):</strong> Canales más lentos y adaptables (como PCI Express, SATA o USB) que permiten conectar tarjetas de video, unidades de almacenamiento y periféricos externos sin ralentizar las operaciones críticas del procesador y la memoria.</li>
+                        </ul>
+                        <div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.<br>
+                            • Tanenbaum, A. S. (2013). <em>Structured Computer Organization</em> (6th Edition). Pearson.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">1.7 Interrupciones</summary>
+                    <div class="contenido-subtema">
+                        <p>Las interrupciones son señales físicas o lógicas enviadas al procesador que indican que un evento externo o interno requiere atención inmediata.<br>Al recibir una interrupción, el CPU detiene temporalmente la ejecución del programa actual, guarda su estado interno, ejecuta una rutina especial para atender el evento (Handler) y, una vez finalizada, regresa exactamente al punto donde se había quedado.</p>
+                        
+                        <div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.<br>
+                            • Tanenbaum, A. S. (2013). <em>Structured Computer Organization</em> (6th Edition). Pearson.
+                        </div>
+                    </div>
+                </details>`,
+
+
+            unidad2: `<h2>Unidad 2: Estructura y funcionamiento del procesador</h2><p>Haz clic en cada subtema para desplegar su contenido investigado:</p><details class="acordeon">
+<summary class="titulo-subtema">2.1 Organización del procesador</summary>
+<div class="contenido-subtema">
+<p>La organización del procesador determina la estructura interna de la CPU para captar, interpretar y ejecutar instrucciones mediante la interconexión de sus componentes clave.</p>
+                        <ul>
+                            <li><strong>Unidad de Control (UC):</strong> Se encarga de buscar las instrucciones en la memoria principal, decodificarlas y ejecutar las órdenes.</li>
+                            <li><strong>Unidad Aritmético Lógica (ALU):</strong> Realiza las operaciones matemáticas (suma, resta) y lógicas (AND, OR, NOT).</li>
+                            <li><strong>Registros:</strong> Memoria de alta velocidad dentro del propio procesador para almacenar datos temporales.</li>
+                            <li><strong>Buses internos:</strong> Líneas de comunicación que conectan la UC, la ALU y los registros.</li>
+                        </ul>
+<p>Funciones básicas de organización:</p>
+<ul>
+                            <li><strong>Captar instrucción:</strong> El procesador lee una instrucción de la memoria externa.</li>
+                            <li><strong>Interpretar instrucción:</strong> La instrucción se decodifica para saber qué acción se requiere.</li>
+                            <li><strong>Captar datos:</strong> Se recuperan los operandos o datos necesarios en la ejecución.</li>
+                            <li><strong>Procesar datos:</strong> La ALU ejecuta la operación correspondiente.</li>
+                            <li><strong>Escribir datos:</strong> Se guardan los resultados finales en la memoria o en registros.</li>
+                        </ul>
+<img src="cpu-organizacion.png" alt="Diagrama de la Organización del Procesador" class="imagen-contenido">
+                        <div class="fuentes">
+                            <strong>Fuentes de consulta:</strong> 
+                            <a href="https://www.geeksforgeeks.org/computer-organization-architecture/last-minute-notes-computer-organization/" target="_blank">GeekForGeeks - Computer Organization</a>
+                        </div>
+</div></details><details class="acordeon">
+
+<summary class="titulo-subtema">2.2 Estructura de registros</summary><div class="contenido-subtema">
+<p>Los registros están en la cima de la jerarquía de memoria. Se dividen según su función en el sistema:</p>
+                        <p><strong>Registros visibles por el usuario:<br></strong>
+Contienen operandos para cualquier instrucción o se usan para funciones de direccionamiento. Almacenan valores numéricos, caracteres o banderas, y no pueden emplearse para calcular direcciones de memoria y contienen direcciones de memoria o segmentos.<br>
+Minimizan el acceso entre el microprocesador y cpu, debido a que se encuentran dentro del CPU, son manipulables por lenguaje de máquina. <br>
+Aquí tenemos los 2 principales:<br>
+1) Registros de Datos (Manipulables a bajo nivel). <br>
+2) Registro de Direcciones (Manipulables a bajo nivel).</p>      
+                        <p><strong>Registros de control y de estado:<br></strong>
+Son utilizados por la unidad de control para gestionar el ciclo de ejecución de las instrucciones; la mayoría no son visibles por el usuario común.</p>
+<ul>
+	<li>Contador de Programa (PC): Contiene la dirección de la siguiente instrucción a captar de la memoria.</li>
+	<li>Registro de Instrucción (IR): Almacena la última instrucción captada para su posterior decodificación.</li>
+	<li>Registro de Dirección de Memoria (MAR): Conecta directamente al bus de direcciones indicando la posición donde se leerá o escribirá.</li>
+	<li>Registro de Datos de Memoria (MBR): Almacena temporalmente el dato leído o el valor listo para escribirse en memoria.</li>
+                        </ul>
+<p>Típicamente, el procesador actualiza PC después de cada captación de instrucción de manera que siempre apunta a la siguiente instrucción a ejecutar. Una instrucción de bifurcación o salto también modificará el contenido de PC.<br> 
+La instrucción captada se carga en IR, donde son analizados el código de operación y los campos de operando. Se intercambian datos con la memoria por medio de MAR y de MBR. <br>
+En un sistema con organización de bus, MAR se conecta directamente al bus de direcciones, y MBR directamente al bus de datos. Los registros visibles por el usuario repetidamente intercambian datos con MBR.<br>
+Los cuatro registros se usan para la transferencia de datos entre el procesador y la memoria. Dentro del procesador, los datos tienen que ofrecerse a la ALU para su procesamiento.</p>
+                        <div class="fuentes">
+                            <strong>Fuentes de consulta:</strong> 
+                            <a href="http://itpn.mx/recursosisc/5semestre/arquitecturadecomputadoras/Unidad%20II.pdf" target="_blank">Unidad II - Estructura de la CPU</a>
+                        </div>
+</div></details><details class="acordeon">
+
+<summary class="titulo-subtema">2.3 Ciclo de la instrucción</summary><div class="contenido-subtema">
+<p>El ciclo de instrucción es el período que tarda la unidad central de procesamiento (CPU) en ejecutar una instrucción de lenguaje máquina.<br>Este proceso se repite continuamente desde que la computadora se enciende.</p>
+                        
+                        <h3>2.3.1 Ciclo Fetch-Decode-Execute</h3>
+                        <p>
+Comprende una secuencia de acciones determinada que debe llevar a cabo la CPU para ejecutar cada instrucción en un programa. Cada instrucción del juego de instrucciones de una CPU puede requerir diferente número de ciclos de instrucción para su ejecución.<br>
+Un ciclo de instrucción está formado por uno o más ciclos máquina. Para que cualquier sistema de proceso de datos basado en microprocesador (por ejemplo un ordenador) o microcontrolador (por ejemplo un reproductor de MP3) realice una tarea (programa) primero debe buscar cada instrucción en la memoria principal y luego ejecutarla.<br>
+Consta de tres pasos principales:<br>
+                        <strong>1. Fetch (Captar):</strong> El procesador busca la instrucción en la memoria principal apuntada por el contador de programa.<br>
+                        <strong>2. Decode (Decodificar):</strong> La unidad de control interpreta qué operación debe realizar la instrucción.<br>
+                        <strong>3. Execute (Ejecutar):</strong> Se envían las señales a la ALU o los registros para llevar a cabo la tarea.</p>
+                        
+                        <h3>2.3.2 Segmentación</h3>
+                        <p>La segmentación de instrucciones es similar al uso de una cadena de montaje en una fábrica de manufacturación: en las cadenas de montaje, el producto pasa a través de varias etapas de producción antes de tener el producto terminado. Cada etapa o segmento de la cadena está especializada en un área específica de la línea de producción y lleva a cabo siempre la misma actividad.<br>
+Esta tecnología es aplicada en el diseño de procesadores eficientes. A estos procesadores se les conoce como pipeline processors. Estos están compuestos por una lista de segmentos lineales y secuenciales en donde cada segmento lleva a cabo una tarea o un grupo de tareas computacionales. Los datos que provienen del exterior se introducen en el sistema para ser procesados. La computadora realiza operaciones con los datos que tiene almacenados en memoria, produce nuevos datos o información para uso externo.
+</p>
+                        
+                        <h3>2.3.3 Conjunto de instrucciones</h3>
+                        <p>Es la colección completa de instrucciones en lenguaje máquina que un procesador específico puede entender y ejecutar.<br>Determina la arquitectura del procesador, siendo las más comunes CISC (computadoras con instrucciones complejas) y RISC (computadoras con instrucciones reducidas).</p>
+<p>Las arquitecturas y los conjuntos de instrucciones se pueden clasificar considerando los siguientes aspectos clave:</p>
+<ul>
+    <li><strong>Almacenamiento de operandos en la CPU:</strong> Define dónde se ubican los operandos aparte de la memoria principal.</li>
+    <li><strong>Número de operandos explícitos por instrucción:</strong> Cuántos operandos se expresan en forma explícita en una instrucción típica. Normalmente son 0, 1, 2 y 3.</li>
+    <li><strong>Posición del operando:</strong> Determina si cualquier operando puede estar en la memoria, o si deben estar algunos o todos en los registros internos de la CPU.</li>
+    <li><strong>Operaciones:</strong> Qué operaciones específicas están disponibles en el conjunto de instrucciones del procesador.</li>
+    <li><strong>Tipo y tamaño de operandos:</strong> Define la naturaleza de los datos y cómo se especifican dentro de la instrucción.</li>
+</ul>
+<div class="fuentes">
+                            <strong>Fuentes de consulta:</strong> 
+                            <a href="http://itpn.mx/recursosisc/5semestre/arquitecturadecomputadoras/Unidad%20II.pdf" target="_blank">Unidad II - Estructura de la CPU</a>
+                        </div>
+</div></details><details class="acordeon">
+
+<summary class="titulo-subtema">2.4 Modos de direccionamiento</summary><div class="contenido-subtema">
+<p>Los modos de direccionamiento son las diferentes formas en que el procesador puede determinar la ubicación de un operando (los datos con los que va a trabajar una instrucción).<br>Su objetivo principal es dar versatilidad al programador y reducir el tamaño de las instrucciones.
+El campo de operación de una instrucción especifica la operación que se debe 
+realizar. Esta debe ser ejecutada sobre algunos datos almacenados en registros 
+del computador o en palabras de memoria, es decir, sobre los operandos. El modo 
+de direccionamiento especifica la forma de interpretar la información contenida en 
+cada campo de operando para localizar, en base a esta información, el operando.</p>
+                        
+                        <p>Los tipos más importantes son:</p>
+                        <ul>
+                            <li><strong>Direccionamiento Inmediato:</strong> El valor del dato está incluido directamente dentro de la propia instrucción.<br><em>Ejemplo: Cargar el número 5 en el registro A.</em></li>
+                            <li><strong>Direccionamiento Directo:</strong> La instrucción contiene la dirección de memoria exacta donde está guardado el dato.</li>
+                            <li><strong>Direccionamiento Indirecto:</strong> La instrucción apunta a una celda de memoria que contiene, a su vez, la dirección real del dato. Es como buscar una pista que te dice dónde está el tesoro.</li>
+                            <li><strong>Direccionamiento por Registro:</strong> El dato no está en la memoria principal, sino guardado dentro de un registro interno del CPU, lo que lo hace ultra rápido.</li>
+                        </ul>
+<div class="fuentes">
+                            <strong>Fuentes de consulta:</strong> 
+                            <a href="http://itpn.mx/recursosisc/5semestre/arquitecturadecomputadoras/Unidad%20II.pdf" target="_blank">Unidad II - Estructura de la CPU</a>
+                        </div>
+</div></details><details class="acordeon">
+
+<summary class="titulo-subtema">2.5 Casos de estudio</summary><div class="contenido-subtema">
+ <p>Los casos de estudio nos permiten analizar cómo se aplican los conceptos de organización, registros y ciclos de instrucción en procesadores comerciales reales que usamos día a día.</p>
+                        <h3>Familia Intel x86 (Arquitectura CISC)</h3>
+                        <p>Es el estándar para computadoras de escritorio y servidores desde hace décadas.<br>
+                        Se caracteriza por tener un conjunto de instrucciones complejas y una estructura de registros evolucionada (EAX, EBX, etc.) orientada al alto rendimiento de procesamiento de datos pesados.</p>
+                        
+                        <h3>Familia ARM (Arquitectura RISC)</h3>
+                        <p>Es el corazón de prácticamente todos los teléfonos inteligentes, tabletas y dispositivos móviles actuales (y computadoras modernas como las Mac de Apple).<br>
+                        Sus principales ventajas de diseño son:</p>
+                        <ul>
+                            <li><strong>Eficiencia energética:</strong> Consumen muy poca batería y generan poco calor.</li>
+                            <li><strong>Instrucciones reducidas:</strong> Ejecutan tareas simples de forma sumamente rápida y en un solo ciclo de reloj.</li>
+                        </ul>
+                        <div class="fuentes">
+                            <strong>Fuentes de consulta:</strong> 
+                            <a href="https://www-sciencedirect-com.translate.goog/topics/computer-science/von-neumann-architecture?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=sge" target="_blank">ScienceDirect - Arquitecturas de Computadoras</a>
+                        </div>
+</div></details>`,
+
+
+            unidad3: `<h2>Unidad 3: Selección de componentes para ensamble de equipo de cómputo</h2>
+                <p>Haz clic en cada subtema para desplegar su contenido investigado:</p>
+                <details class="acordeon">
+                    <summary class="titulo-subtema">3.1 Chipset</summary>
+                    <div class="contenido-subtema">
+                        <p>El Chipset es el conjunto de circuitos integrados diseñados para trabajar en estrecha colaboración con la CPU.<br>Su función principal es controlar el flujo de datos entre el procesador y los demás componentes de la placa madre, actuando como las arterias de la computadora.</p>
+                        
+                        <h3>3.1.1 Unidad Central de Procesamiento (GPU)</h3>
+                        <p>Aunque tradicionalmente la GPU iba en una tarjeta independiente, los chipsets y procesadores modernos integran núcleos gráficos directamente en el silicio (IGPU).<br>Se encargan de procesar y acelerar los cálculos relacionados con imágenes, videos y entornos tridimensionales, aliviando la carga de trabajo del procesador principal.</p>
+                        
+                        <h3>3.1.2 Controlador del Bus</h3>
+                        <p>Es el circuito encargado de gestionar y arbitrar el tráfico de datos a través de los buses del sistema (como PCIe).<br>Asegura que los componentes como tarjetas de video o almacenamiento compartan los canales de comunicación de forma ordenada y sin colisiones.</p>
+                        
+                        <h3>3.1.3 Puertas de Entrada/Salida</h3>
+                        <p>Son las interfaces lógicas y físicas que permiten la conexión de periféricos exteriores con el sistema interno.<br>El controlador de puertos administra protocolos de comunicación estándar como USB, conexiones de audio, puertos seriales, Ethernet y salidas de video.</p>
+                        
+                        <h3>3.1.4 Controlador de Interrupciones</h3>
+                        <p>Es un módulo de hardware dedicado a recibir las peticiones de interrupción (IRQ) provenientes de los distintos periféricos.<br>Las organiza por niveles de prioridad y notifica al procesador de inmediato para que suspenda temporalmente su tarea actual y atienda el hardware periférico.</p>
+                        
+                        <h3>3.1.5 Controlador de Acceso Directo a Memoria (DMA)</h3>
+                        <p>Permite que ciertos componentes de hardware del sistema (como discos duros o tarjetas de red) accedan de forma directa a la memoria RAM.<br>Este proceso se realiza sin la intervención constante de la CPU, lo que evita saturar al procesador y agiliza las transferencias masivas de datos.</p>
+                        
+                        <h3>3.1.6 Circuitos de temporización</h3>
+                        <p>Son los osciladores y generadores de reloj encargados de emitir pulsos eléctricos constantes a intervalos regulares.<br>Sincronizan los ciclos de trabajo de todos los componentes de la placa madre para que las operaciones de procesamiento se ejecuten con perfecta precisión cronológica.</p>
+                        
+                        <h3>3.1.7 Circuitos de control</h3>
+                        <p>Conjunto de circuitos lógicos que administran funciones esenciales de la tarjeta madre.<br>Coordinan la distribución de voltajes y las señales de reinicio (Reset), gestionan las líneas de lectura/escritura de memoria y habilitan o deshabilitan buses según se requiera.</p>
+                        
+                        <h3>3.1.8 Controladores de video</h3>
+                        <p>Chips de hardware especializados (o secciones lógicas de la placa) que convierten las señales binarias digitales en señales de imagen analógicas o digitales interpretables por un monitor o pantalla externa.</p>
+	<div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Mueller, S. (2015). <em>Upgrading and Repairing PCs</em> (22nd Edition). Que Publishing.<br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.
+	</div>
+                    </div></details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">3.2 Aplicaciones</summary>
+                    <div class="contenido-subtema">
+                        <p>Para ensamblar de forma adecuada un equipo de cómputo, se deben evaluar las necesidades específicas de la aplicación final mediante la correcta selección de tres pilares del hardware:</p>
+                        
+                        <h3>3.2.1 Entrada/Salida</h3>
+                        <p>Selección guiada de periféricos de entrada (teclados mecánicos, ratones de alta precisión, escáneres) y salida (monitores con paneles IPS/OLED, impresoras térmicas o láser) que optimicen la interacción del usuario final con el sistema de acuerdo a sus objetivos laborales.</p>
+                        
+                        <h3>3.2.2 Almacenamiento</h3>
+                        <p>Evaluación técnica entre tecnologías de almacenamiento disponibles en el mercado:</p>
+                        <ul>
+                            <li><strong>HDD (Discos Mecánicos):</strong> Ideales para servidores de almacenamiento masivo y respaldos económicos gracias a su alta capacidad y bajo costo por gigabyte.</li>
+                            <li><strong>SSD SATA:</strong> Ofrecen velocidades intermedias (hasta 550 MB/s), ideales para revivir equipos de generaciones anteriores.</li>
+                            <li><strong>SSD M.2 NVMe (PCIe):</strong> Unidades ultra rápidas conectadas de forma directa a las líneas de la CPU, indispensables para estaciones de trabajo modernas.</li>
+                        </ul>
+
+                        <h3>3.2.3 Fuente de alimentación</h3>
+                        <p>Es el corazón energético del ensamble. Se debe calcular sumando el consumo energético de la CPU y la GPU a máxima carga laboral, añadiendo un margen del 20% por seguridad.<br>Se exige seleccionar fuentes con certificaciones de eficiencia certificadas (80 Plus Bronze, Gold o Platinum) para garantizar un flujo eléctrico limpio y protección activa contra cortocircuitos.</p>
+	<div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Mueller, S. (2015). <em>Upgrading and Repairing PCs</em> (22nd Edition). Que Publishing.<br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.
+	</div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">3.3 Ambientes de servicio</summary>
+                    <div class="contenido-subtema">
+                        <p>La selección de los componentes no sigue las mismas reglas para todos los escenarios; el hardware debe adecuarse de forma estricta al entorno físico y operativo donde prestará sus servicios cotidianos:</p>
+                        <h3>3.3.1 Negocios</h3>
+                        <p>Equipos diseñados bajo el estándar corporativo. Se prioriza la confiabilidad a largo plazo, el bajo consumo de energía en reposo, factores de forma compactos y la integración de procesadores con soporte para gestión remota y tecnologías de seguridad corporativa en chip (como Intel vPro o AMD PRO).</p>
+                        <h3>3.3.2 Industrias</h3>
+                        <p>Hardware industrial o rugerizado. Deben operar bajo condiciones ambientales extremas de polvo, humedad y vibraciones mecánicas.<br>Se emplean sistemas de refrigeración totalmente pasiva (sin ventiladores para evitar la entrada de suciedad), carcasas blindadas de acero y fuentes de poder redundantes que eviten paros en las líneas de producción automatizadas.</p>
+                        <h3>3.3.3 Comercio Electrónico</h3>
+                        <p>Servidores e infraestructura de red de alta disponibilidad orientados a centros de datos.<br>Requieren procesadores con gran conteo de núcleos orientados a la virtualización, arreglos de almacenamiento tolerantes a fallos (RAID), fuentes de alimentación intercambiables en caliente (Hot-Swap) y adaptadores de red de fibra óptica de alta velocidad.</p>
+	<div class="fuentes" style="margin-top: 25px; padding-top: 15px; border-top: 1px dotted #000000; font-size: 14px;">
+                            <strong>Fuentes de consulta:</strong><br>
+                            • Mueller, S. (2015). <em>Upgrading and Repairing PCs</em> (22nd Edition). Que Publishing.<br>
+                            • Stallings, W. (2016). <em>Computer Organization and Architecture</em> (10th Edition). Pearson.
+	</div>
+                    </div>
+                </details>`,
+
+
+            unidad4: `<h2>Unidad 4: Procesamiento paralelo</h2>
+                <p>Haz clic en cada subtema para desplegar su contenido investigado:</p>
+                <details class="acordeon">
+                    <summary class="titulo-subtema">4.1 Aspectos básicos de la computación paralela</summary>
+                    <div class="contenido-subtema">
+                        <p>El procesamiento paralelo es una técnica de cómputo en la que dos o más procesadores o núcleos ejecutan múltiples tareas o fragmentos de una misma tarea de forma simultánea.<br>Su objetivo principal es resolver problemas complejos en el menor tiempo posible y superar las limitaciones físicas de velocidad de los procesadores de un solo núcleo.</p>
+                        <p>Los tres conceptos fundamentales que definen el rendimiento aquí son:</p>
+                        <ul>
+                            <li><strong>Aceleración (Speedup):</strong> La relación entre el tiempo que tarda un único procesador en resolver un problema y el tiempo que tardan múltiples procesadores en paralelo.</li>
+                            <li><strong>Eficiencia:</strong> Qué tan bien se están aprovechando los procesadores adicionales en comparación con el costo de comunicación entre ellos.</li>
+                            <li><strong>Ley de Amdahl:</strong> Establece que la mejora del rendimiento de un programa usando múltiples procesadores está limitada por la fracción del programa que obligatoriamente debe ejecutarse de forma secuencial.</li>
+                        </ul>
+	        <div class="fuentes"><strong>Fuentes de consulta:</strong> 
+<a href="http://www.itpn.mx/recursosisc/5semestre/arquitecturadecomputadoras/Unidad%20IV.pdf" target="_blank">Unidad IV - Procesamiento Paralelo</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">4.2 Tipos de computación paralela</summary>
+                    <div class="contenido-subtema">
+                        <p>El paralelismo se puede clasificar desde distintas perspectivas, analizando cómo fluyen las instrucciones y cómo interactúan los datos en el sistema:</p>
+                        
+                        <h3>4.2.1 Clasificación (Taxonomía de Flynn)</h3>
+                        <p>Es la clasificación más utilizada en la arquitectura de computadoras y divide los sistemas en cuatro categorías basadas en el flujo de instrucciones y datos:</p>
+                        <ul>
+                            <li><strong>SISD (Single Instruction, Single Data):</strong> Una sola instrucción procesa un solo dato por ciclo (computadoras secuenciales tradicionales).</li>
+                            <li><strong>SIMD (Single Instruction, Multiple Data):</strong> Una única instrucción se aplica a múltiples datos simultáneamente (muy usado en tarjetas gráficas o GPU y procesamiento de multimedia).</li>
+                            <li><strong>MISD (Multiple Instruction, Single Data):</strong> Múltiples instrucciones operan sobre el mismo dato (poco común, usado principalmente en sistemas de alta seguridad como transbordadores espaciales).</li>
+                            <li><strong>MIMD (Multiple Instruction, Multiple Data):</strong> Múltiples procesadores autónomos ejecutan diferentes instrucciones sobre diferentes datos a la vez (el estándar de los procesadores multinúcleo modernos y supercomputadoras).</li>
+                        </ul>
+                        
+                        <h3>4.2.2 Arquitectura de computadores secuenciales</h3>
+                        <p>Son sistemas basados puramente en el modelo clásico de Von Neumann. Ejecutan las instrucciones una tras otra de manera estrictamente cronológica.<br>Aunque incorporan mejoras como la memoria caché para acelerar accesos, están limitados por el "cuello de botella de Von Neumann", donde la velocidad del sistema se ve frenada por la tasa de transferencia de datos entre el CPU y la memoria.</p>
+                        
+                        <h3>4.2.3 Organización de direcciones de memoria</h3>
+                        <p>Define cómo ven y acceden a la memoria los diferentes procesadores en un entorno paralelo:</p>
+                        <ul>
+                            <li><strong>Memoria Compartida (UMA):</strong> Todos los procesadores comparten un único espacio de memoria física común. El tiempo de acceso a cualquier celda de memoria es el mismo para todos los procesadores.</li>
+                            <li><strong>Memoria Compartida Distribuida (NUMA):</strong> Cada procesador tiene su propia memoria local, pero todas las memorias están conectadas formando un único espacio de direcciones virtuales. El acceso a la memoria local propia es mucho más rápido que el acceso a la memoria local de otro procesador.</li>
+                        </ul>
+	        <div class="fuentes"><strong>Fuentes de consulta:</strong> 
+<a href="http://www.itpn.mx/recursosisc/5semestre/arquitecturadecomputadoras/Unidad%20IV.pdf" target="_blank">Unidad IV - Procesamiento Paralelo</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">4.3 Sistemas de memoria</summary>
+                    <div class="contenido-subtema">
+                        <p>En los sistemas con múltiples procesadores que comparten un mismo espacio físico, la interconexión se vuelve el factor más crítico para evitar colisiones de datos.</p>
+                        
+                        <h3>4.3.1 Redes de interconexión dinámica</h3>
+                        <p>Son aquellas redes donde las conexiones entre los procesadores y los módulos de memoria se establecen por medio de interruptores lógicos programables, cambiando la ruta según las necesidades del flujo en tiempo de ejecución.<br>Los tipos más importantes son:</p>
+                        <ul>
+                            <li><strong>Redes basadas en Bus compartido:</strong> Todos los componentes usan el mismo canal físico. Es económica pero genera cuellos de botella si hay muchos procesadores.</li>
+                            <li><strong>Conmutadores Crossbar (Matriz de conmutación):</strong> Conectan directamente cada procesador con cada módulo de memoria a través de una malla de interruptores. Ofrece el máximo rendimiento pero es sumamente compleja y costosa de fabricar a gran escala.</li>
+                            <li><strong>Redes Multietapa (MIN):</strong> Utilizan varias etapas de interruptores más pequeños para equilibrar el costo y el rendimiento del sistema.</li>
+                        </ul>
+	        <div class="fuentes"><strong>Fuentes de consulta:</strong> 
+<a href="http://www.itpn.mx/recursosisc/5semestre/arquitecturadecomputadoras/Unidad%20IV.pdf" target="_blank">Unidad IV - Procesamiento Paralelo</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">4.4 Sistemas de memoria distribuida</summary>
+                    <div class="contenido-subtema">
+                        <p>En los sistemas de memoria distribuida pura (también llamados sistemas Multicomputadoras), cada procesador funciona como un nodo independiente con su propia memoria privada, y se comunican entre sí exclusivamente mediante el envío de mensajes a través de una red física externa. Es decir, las multicomputadoras son sistemas de procesamiento paralelo donde cada nodo posee memoria local privada, comunicándose mediante paso de mensajes. La estructura incluye variantes como Clusters y MPP, sustentados por redes de interconexión estáticas.</p>
+                        
+                        <h3>4.4.1 Redes de interconexión estáticas</h3>
+                        <p>Son redes donde los enlaces físicos entre los nodos de procesamiento son fijos y permanentes, mapeados directamente en el hardware durante su fabricación.<br>Las topologías clásicas incluyen:</p>
+                        <ul>
+                            <li><strong>Topología de Anillo:</strong> Cada nodo se conecta exactamente con dos vecinos, formando un circuito cerrado.</li>
+                            <li><strong>Topología de Malla (Grid):</strong> Los nodos se organizan en filas y columnas bidimensionales, ideal para el procesamiento de matrices matemáticas.</li>
+                            <li><strong>Topología de Hipercubo:</strong> Una estructura n-dimensional de alta velocidad donde la distancia máxima de comunicación entre cualquier par de nodos se mantiene sumamente baja, utilizada en supercomputadoras de investigación científica.</li>
+                        </ul>
+	        <div class="fuentes"><strong>Fuentes de consulta:</strong> 
+<a href="http://www.itpn.mx/recursosisc/5semestre/arquitecturadecomputadoras/Unidad%20IV.pdf" target="_blank">Unidad IV - Procesamiento Paralelo</a>
+                        </div>
+</div></details>`,
+
+
+            unidad5: `<h2>Unidad 5: Procesadores INTEL y AMD</h2>
+                <p>Haz clic en cada sección para desplegar la lista detallada y características técnicas de los modelos:</p>
+                
+                <details class="acordeon">
+                    <summary class="titulo-subtema">5.1 Catálogo de Procesadores INTEL</summary>
+                    <div class="contenido-subtema">
+                        <p>Análisis técnico de 10 procesadores de la marca Intel:</p>          
+                        <table border="1" style="width:100%; border-collapse: collapse; text-align: left; margin-bottom: 20px;">
+                            <thead style="background-color: #eee;">
+                                <tr>
+                                    <th style="padding: 8px;">Modelo de Procesador</th>
+                                    <th style="padding: 8px;">Núcleos (P/E) / Hilos</th>
+                                    <th style="padding: 8px;">Frecuencia (Base / Turbo)</th>
+                                    <th style="padding: 8px;">Caché Inteligente</th>
+                                    <th style="padding: 8px;">Consumo (TDP)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Xeon® 698X</strong></td>
+                                    <td style="padding: 8px;">86 (86P / 0E) / 172</td>
+                                    <td style="padding: 8px;">2.0 GHz / 4.8 GHz</td>
+                                    <td style="padding: 8px;">336 MB Smart Cache</td>
+                                    <td style="padding: 8px;">350 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ i5-110</strong></td>
+                                    <td style="padding: 8px;">6 (6P / 0E) / 12</td>
+                                    <td style="padding: 8px;">2.9 GHz / 4.3 GHz</td>
+                                    <td style="padding: 8px;">12 MB Smart Cache</td>
+                                    <td style="padding: 8px;">65 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 7 251E</strong></td>
+                                    <td style="padding: 8px;">24 (8P / 16E) / 32</td>
+                                    <td style="padding: 8px;">2.1 GHz / 5.6 GHz</td>
+                                    <td style="padding: 8px;">36 MB Smart Cache</td>
+                                    <td style="padding: 8px;">65 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 5 120</strong></td>
+                                    <td style="padding: 8px;">6 (6P / 0E) / 12</td>
+                                    <td style="padding: 8px;">2.5 GHz / 4.5 GHz</td>
+                                    <td style="padding: 8px;">18 MB Smart Cache</td>
+                                    <td style="padding: 8px;">65 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 7 251TE</strong></td>
+                                    <td style="padding: 8px;">24 (8P / 16E) / 32</td>
+                                    <td style="padding: 8px;">1.4 GHz / 5.4 GHz</td>
+                                    <td style="padding: 8px;">36 MB Smart Cache</td>
+                                    <td style="padding: 8px;">45 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 5 221TE</strong></td>
+                                    <td style="padding: 8px;">14 (6P / 8E) / 20</td>
+                                    <td style="padding: 8px;">1.8 GHz / 5.0 GHz</td>
+                                    <td style="padding: 8px;">24 MB Smart Cache</td>
+                                    <td style="padding: 8px;">45 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 5 221E</strong></td>
+                                    <td style="padding: 8px;">14 (6P / 8E) / 20</td>
+                                    <td style="padding: 8px;">2.7 GHz / 5.2 GHz</td>
+                                    <td style="padding: 8px;">24 MB Smart Cache</td>
+                                    <td style="padding: 8px;">65 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 3 201TE</strong></td>
+                                    <td style="padding: 8px;">4 (4P / 0E) / 8</td>
+                                    <td style="padding: 8px;">2.9 GHz / 4.6 GHz</td>
+                                    <td style="padding: 8px;">12 MB Smart Cache</td>
+                                    <td style="padding: 8px;">45 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 9 270H</strong></td>
+                                    <td style="padding: 8px;">14 (6P / 8E) / 20</td>
+                                    <td style="padding: 8px;">2.7 GHz / 5.8 GHz</td>
+                                    <td style="padding: 8px;">24 MB Smart Cache</td>
+                                    <td style="padding: 8px;">45 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>Intel® Core™ 3 100U</strong></td>
+                                    <td style="padding: 8px;">6 (2P / 4E) / 8</td>
+                                    <td style="padding: 8px;">1.2 GHz / 4.7 GHz</td>
+                                    <td style="padding: 8px;">10 MB Smart Cache</td>
+                                    <td style="padding: 8px;">15 W</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="fuentes">
+                            <strong>Fuentes de consulta oficiales Intel:</strong> <br>
+                            <a href="https://intel.la" target="_blank">Intel Core Processors</a> | 
+                            <a href="https://intel.la" target="_blank">Intel Xeon Processors</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">5.2 Catálogo de Procesadores AMD</summary>
+                    <div class="contenido-subtema">
+                        <p>Análisis técnico de 10 procesadores de la gama AMD Ryzen:</p>                        
+                        <table border="1" style="width:100%; border-collapse: collapse; text-align: left; margin-bottom: 20px;">
+                            <thead style="background-color: #eee;">
+                                <tr>
+                                    <th style="padding: 8px;">Modelo de Procesador</th>
+                                    <th style="padding: 8px;">Núcleos / Hilos</th>
+                                    <th style="padding: 8px;">Reloj (Base / Turbo)</th>
+                                    <th style="padding: 8px;">Gráficos Integrados (Núcleos)</th>
+                                    <th style="padding: 8px;">Consumo (TDP)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 9 9950X3D</strong></td>
+                                    <td style="padding: 8px;">16 / 32</td>
+                                    <td style="padding: 8px;">4.3 GHz / 5.7 GHz</td>
+                                    <td style="padding: 8px;">AMD Radeon™ Graphics (2 Cores)</td>
+                                    <td style="padding: 8px;">170 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 7 9850X3D</strong></td>
+                                    <td style="padding: 8px;">8 / 16</td>
+                                    <td style="padding: 8px;">4.7 GHz / 5.6 GHz</td>
+                                    <td style="padding: 8px;">AMD Radeon™ Graphics (2 Cores)</td>
+                                    <td style="padding: 8px;">120 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 7 8700G</strong></td>
+                                    <td style="padding: 8px;">8 / 16</td>
+                                    <td style="padding: 8px;">4.2 GHz / 5.1 GHz</td>
+                                    <td style="padding: 8px;">AMD Radeon™ 780M (12 Cores)</td>
+                                    <td style="padding: 8px;">65 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 5 8600G</strong></td>
+                                    <td style="padding: 8px;">6 / 12</td>
+                                    <td style="padding: 8px;">4.3 GHz / 5.0 GHz</td>
+                                    <td style="padding: 8px;">AMD Radeon™ 760M (8 Cores)</td>
+                                    <td style="padding: 8px;">65 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 9 7950X3D</strong></td>
+                                    <td style="padding: 8px;">16 / 32</td>
+                                    <td style="padding: 8px;">4.2 GHz / 5.7 GHz</td>
+                                    <td style="padding: 8px;">AMD Radeon™ Graphics (2 Cores)</td>
+                                    <td style="padding: 8px;">120 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 5 7600X3D</strong></td>
+                                    <td style="padding: 8px;">6 / 12</td>
+                                    <td style="padding: 8px;">4.1 GHz / 4.7 GHz</td>
+                                    <td style="padding: 8px;">AMD Radeon™ Graphics (2 Cores)</td>
+                                    <td style="padding: 8px;">65 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 9 5950X</strong></td>
+                                    <td style="padding: 8px;">16 / 32</td>
+                                    <td style="padding: 8px;">3.4 GHz / 4.9 GHz</td>
+                                    <td style="padding: 8px;">Requiere Tarjeta Gráfica Independiente</td>
+                                    <td style="padding: 8px;">105 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 3 5305GE</strong></td>
+                                    <td style="padding: 8px;">4 / 8</td>
+                                    <td style="padding: 8px;">3.6 GHz / 4.2 GHz</td>
+                                    <td style="padding: 8px;">Radeon™ Graphics (6 Cores)</td>
+                                    <td style="padding: 8px;">35 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 7 4700GE</strong></td>
+                                    <td style="padding: 8px;">8 / 16</td>
+                                    <td style="padding: 8px;">3.1 GHz / 4.3 GHz</td>
+                                    <td style="padding: 8px;">Radeon™ Graphics (8 Cores)</td>
+                                    <td style="padding: 8px;">35 W</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px;"><strong>AMD Ryzen™ 3 4300GE</strong></td>
+                                    <td style="padding: 8px;">4 / 8</td>
+                                    <td style="padding: 8px;">3.5 GHz / 4.0 GHz</td>
+                                    <td style="padding: 8px;">Radeon™ Graphics (6 Cores)</td>
+                                    <td style="padding: 8px;">35 W</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="fuentes">
+                            <strong>Fuentes de consulta oficiales AMD:</strong> <br>
+                            <a href="https://amd.com" target="_blank">AMD Ryzen Desktop Processors</a>
+                        </div>
+                    </div>
+                </details>
+            `,
+
+
+            unidad6: `<h2>Memoria RAM y Gamas de Equipos de Cómputo</h2>
+                <p>Haz clic en cada sección para desplegar la información detallada de cada generación o gama:</p>
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.1 Concepto y Función de la Memoria RAM</summary>
+                    <div class="contenido-subtema">
+                        <p>La memoria RAM (Memory de Acceso Aleatorio) es un componente fundamental de la computadora encargado de almacenar datos de forma temporal. Permite que el procesador acceda rápidamente a la información que necesita para ejecutar programas y tareas.</p>
+                        <p>A diferencia del disco duro, la memoria RAM es volátil, lo que significa que toda la información se borra cuando se apaga la computadora. Su función principal es mejorar el rendimiento y la velocidad del sistema, permitiendo ejecutar aplicaciones de manera más rápida y eficiente, facilitando el uso de la multitarea.</p>
+                        <p>Entre sus características principales se encuentran tres factores que influyen directamente en el rendimiento:</p>
+                        <ul>
+                            <li><strong>Capacidad:</strong> Medida en gigabytes (GB).</li>
+                            <li><strong>Velocidad:</strong> Medida en megahertz (MHz) o megatransferencias por segundo (MT/s).</li>
+                            <li><strong>Latencia:</strong> Indica el tiempo de respuesta de la memoria.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.2 Memoria DDR3 (Double Data Rate type 3)</summary>
+                    <div class="contenido-subtema">
+                        <p>La memoria DDR3 (Double Data Rate type 3 Synchronous Dynamic Random-Access Memory) fue el estándar en PCs, laptops y servidores durante casi una década. Su principal avance fue la capacidad de transmitir datos dos veces por ciclo de reloj, logrando velocidades muy superiores a las tecnologías anteriores.</p>
+                        <h3>Características Principales de DDR3:</h3>
+                        <ul>
+                            <li><strong>Voltaje y Eficiencia:</strong> Funciona con un voltaje reducido, típicamente entre 1.5 y 1.65 voltios, lo que implica un menor consumo energético en comparación con DDR2.</li>
+                            <li><strong>Frecuencias de Operación:</strong> Sus velocidades van desde los 1066 MHz hasta los 2133 MHz.</li>
+                            <li><strong>Capacidad por Módulo:</strong> Los módulos individuales se fabricaron en capacidades que van desde 1 GB hasta 16 GB.</li>
+                            <li><strong>Formato Físico:</strong> Posee un conector de 240 pines con una muesca de seguridad distinta para evitar confusiones al instalarla en la placa base.</li>
+                            <li><strong>Mejoras Tecnológicas:</strong> Introdujo los perfiles XMP, los cuales facilitan configuraciones de rendimiento avanzado (overclocking) para usuarios experimentados. Ofreció mayor ancho de banda y mayor capacidad por módulo frente a su antecesor.</li>
+                        </ul>                  
+                        <h3>Ejemplos de Modelos Comerciales:</h3>
+                        <ul>
+                            <li><strong>Corsair Vengeance (y Vengeance Pro):</strong> Sus disipadores de aluminio son ideales para mantener la estabilidad si el procesador está bajo mucha carga. La versión "Pro" permitía un overclocking muy estable a 2133 MHz o más.</li>
+                            <li><strong>G.Skill Ripjaws X:</strong> Ofrece gran fiabilidad en plataformas Intel y AMD. Destaca por ofrecer latencias muy bajas (CL9 en modelos de 1600 MHz), compensando su frecuencia frente a estándares modernos.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.3 Memoria DDR4 (Double Data Rate 4)</summary>
+                    <div class="contenido-subtema">
+                        <p>DDR4 es el estándar de memoria RAM más extendido actualmente para computadoras de escritorio y laptops. Se caracteriza por ofrecer un equilibrio óptimo entre alto rendimiento y bajo consumo energético en comparación con su predecesora, la DDR3, convirtiéndose en el relevo definitivo a partir del año 2014.</p>        
+                        <h3>Características Principales de DDR4:</h3>
+                        <ul>
+                            <li><strong>Voltaje y Eficiencia:</strong> Funciona a un voltaje estándar de 1.2V, lo que reduce el consumo de energía hasta en un 40% respecto a DDR3.</li>
+                            <li><strong>Frecuencias de Operación:</strong> Operan típicamente entre 2133 MHz y 3200 MHz, aunque los módulos de alto rendimiento enfocados al entusiasmo pueden superar los 4000 MHz.</li>
+                            <li><strong>Capacidad por Módulo:</strong> Los módulos individuales para consumidores suelen llegar hasta los 32 GB o 64 GB, permitiendo configuraciones de sistema de gran volumen.</li>
+                            <li><strong>Formato Físico:</strong> Utilizan un conector de 288 pines para computadoras de escritorio (DIMM) y 260 pines para laptops (SO-DIMM).</li>
+                            <li><strong>Consideraciones al Elegir DDR4:</strong> Es importante verificar la compatibilidad de velocidad entre la memoria y el procesador, elegir una placa madre o socket con la cantidad indicada de pines para DDR4, y buscar el equilibrio respecto a la latencia y frecuencia.</li>
+                        </ul>                     
+                        <h3>Ejemplos de Modelos Comerciales:</h3>
+                        <ul>
+                            <li><strong>Kingston FURY Beast:</strong> Conocida por su alta compatibilidad, siendo la que menos problemas suele dar al activar perfiles XMP en placas base de gama media.</li>
+                            <li><strong>Corsair Vengeance LPX:</strong> Su diseño de perfil bajo garantiza que quepa bajo cualquier disipador de aire. El kit de 16GB (2x8GB) a 3200 MHz CL16 es una de las opciones preferidas por su rendimiento sólido.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.4 Memoria DDR5 (Double Data Rate 5)</summary>
+                    <div class="contenido-subtema">
+                        <p>La memoria RAM DDR5 es el estándar actual más rápido y eficiente del mercado, diseñado específicamente para computadoras modernas y estaciones de trabajo de alto rendimiento. Introduce cambios drásticos en la arquitectura interna para eliminar los cuellos de botella de las generaciones anteriores.</p>
+                        <h3>Características Principales de DDR5:</h3>
+                        <ul>
+                            <li><strong>Voltaje y Eficiencia:</strong> Funciona a un voltaje estándar ultra bajo de 1.1V, lo que resulta en un menor consumo de energía por bit transmitido.</li>
+                            <li><strong>Frecuencias de Operación:</strong> La velocidad base comienza en los 4800 MT/s y puede llegar a superar los 6400 MHz de manera estándar.</li>
+                            <li><strong>Capacidad por Módulo:</strong> Permite una mayor densidad de memoria, logrando que los módulos individuales alcancen los 64 GB o 128 GB de capacidad.</li>
+                            <li><strong>Gestión de Energía (PMIC):</strong> A diferencia de las generaciones pasadas, incorpora el circuito integrado de gestión de energía (PMIC) directamente en el propio módulo de la memoria RAM, mejorando drásticamente la integridad de la señal y la estabilidad del sistema.</li>
+                            <li><strong>Arquitectura de Canales (Doble Canal Interno):</strong> Utiliza dos canales de 32 bits independientes por cada módulo. Esta estructura interna permite gestionar dos peticiones simultáneas, duplicando el ancho de banda efectivo.</li>
+                            <li><strong>Latencia:</strong> Aunque tienen latencias (CL) nominales más altas que DDR4, su mayor frecuencia compensa este factor, dando como resultado un rendimiento total muy superior.</li>
+                            <li><strong>Consideración de Compatibilidad:</strong> DDR5 no es compatible físicamente con ranuras DDR4; requiere nuevas placas base (como los sockets LGA1700 o AM5) y procesadores modernos.</li>
+                        </ul>                        
+                        <h3>Ejemplos de Modelos Comerciales:</h3>
+                        <ul>
+                            <li><strong>Corsair Vengeance RGB DDR5:</strong> Excelente opción tanto para plataformas de Intel como de AMD. Su ecosistema de software permite controlar el voltaje y las temperaturas en tiempo real, logrando un equilibrio entre estética premium y control avanzado.</li>
+                            <li><strong>Kingston FURY Renegade DDR5:</strong> Diseñada para alcanzar frecuencias extremas (superando los 7000 MHz o incluso llegando a los 8000 MHz). Es la opción ideal para Overclockers y creadores de contenido que manejan archivos masivos (como video en resolución 8K).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.5 Introducción a las Gamas de Cómputo</summary>
+                    <div class="contenido-subtema">
+                        <p>Las gamas (alta, media y baja) clasifican a los dispositivos tecnológicos según su rendimiento, la calidad de sus materiales de construcción y su precio comercial en el mercado. En el mundo de las computadoras, el procesador y las capacidades gráficas suelen ser los mayores diferenciadores del nivel al que pertenece un equipo.</p>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.6 Computadoras de Gama Baja</summary>
+                    <div class="contenido-subtema">
+                        <p>Una PC de gama baja es un equipo económico diseñado específicamente para realizar tareas básicas del día a día, tales como navegar por internet, utilizar programas de oficina (ofimática) y reproducir contenido multimedia. Al contar con componentes de menor potencia y capacidad que las gamas superiores, su principal ventaja radica en un precio sumamente accesible, aunque su rendimiento se verá limitado ante aplicaciones exigentes como videojuegos modernos o software de diseño profesional.</p>
+                        
+                        <h3>Características y Componentes Principales:</h3>
+                        <ul>
+                            <li><strong>Procesador:</strong> Modelos básicos de entrada como Intel Core i3, Intel Pentium, o AMD Ryzen 3, los cuales ofrecen la potencia suficiente para flujos de trabajo simples.</li>
+                            <li><strong>Memoria RAM:</strong> Generalmente configuradas con 4 GB a 8 GB de RAM. Esto permite una multitarea ligera, pero experimentará ralentizaciones si se abren demasiados programas en simultáneo.</li>
+                            <li><strong>Almacenamiento:</strong> Suelen incluir discos duros tradicionales (HDD) con capacidades de 500 GB a 1 TB. No obstante, algunos modelos más recientes ya integran unidades de estado sólido (SSD) pequeñas de 128 GB a 256 GB para acelerar el inicio del sistema.</li>
+                            <li><strong>Tarjeta Gráfica:</strong> Normalmente integrada en el propio procesador. Es totalmente adecuada para reproducción de video en alta definición (HD) y juegos casuales muy ligeros, pero es insuficiente para procesar gráficos avanzados.</li>
+                            <li><strong>Precio y Enfoque:</strong> Son las opciones más económicas del mercado informático, idealmente pensadas para estudiantes, oficinas pequeñas o usuarios con necesidades de cómputo sumamente básicas.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.7 Computadoras de Gama Media</summary>
+                    <div class="contenido-subtema">
+                        <p>La gama media en informática se caracteriza por ofrecer un excelente equilibrio entre rendimiento equilibrado, precio y funcionalidad general. Este tipo de equipos está estrictamente diseñado para usuarios que necesitan ejecutar herramientas más demandantes que las tareas de oficina básicas, pero que no requieren la máxima potencia extrema o el costo elevado de una computadora de gama alta.</p>
+                        
+                        <h3>Características y Componentes Principales:</h3>
+                        <ul>
+                            <li><strong>Procesador:</strong> Cuentan con procesadores de muy buena capacidad y solvencia, tales como la línea intermedia de Intel (Core i5) o de AMD (Ryzen 5). Estos chips permiten realizar múltiples tareas complejas al mismo tiempo de manera eficiente.</li>
+                            <li><strong>Memoria RAM y Almacenamiento:</strong> Normalmente incluyen entre 8 GB y 16 GB de memoria RAM, lo que garantiza un funcionamiento del sistema fluido ante la multitarea. Además, suelen incorporar discos de estado sólido (SSD), logrando que el sistema operativo y las aplicaciones carguen a velocidades muy superiores en comparación con los discos mecánicos viejos.</li>
+                            <li><strong>Tarjeta Gráfica:</strong> Incluyen tarjetas gráficas dedicadas de nivel intermedio desarrolladas por NVIDIA o AMD, lo que abre la posibilidad de ejecutar videojuegos modernos con buena calidad o utilizar programas de diseño gráfico y edición a un nivel intermedio.</li>
+                            <li><strong>Perfil de Usuario:</strong> Son los equipos ideales para estudiantes universitarios, profesionales de oficina, programadores y usuarios en general que buscan un excelente desempeño diario sin realizar una inversión económica masiva.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="acordeon">
+                    <summary class="titulo-subtema">6.8 Computadoras de Gama Alta (Premium)</summary>
+                    <div class="contenido-subtema">
+                        <p>La gama alta se refiere a los dispositivos de nivel premium que incorporan lo último en innovación tecnológica, materiales de construcción de la más alta calidad y un rendimiento excepcional sin restricciones. Están meticulosamente diseñados para entusiastas, profesionales del sector tecnológico o usuarios que demandan potencia masiva para cargas de trabajo pesadas, durabilidad extendida y funciones de vanguardia.</p>
+                        
+                        <h3>Desglose de Componentes de un Sistema de Gama Alta:</h3>
+                        <ul>
+                            <li><strong>Procesador (CPU):</strong> Unidades de procesamiento de máxima potencia. En Intel se emplean modelos Core i7 o Core i9 de las generaciones más actuales (como 13ª o 14ª generación); mientras que en AMD se opta por la serie Ryzen 7 o Ryzen 9 (series 7000 o 9000).</li>
+                            <li><strong>Memoria RAM:</strong> Configuraciones masivas de 32 GB o 64 GB de memoria RAM, operando en frecuencias de vanguardia desde los 6000 MHz en adelante y con latencias de respuesta sumamente bajas (valores como CAS Latency CL30).</li>
+                            <li><strong>Placa Base (Motherboard):</strong> Diseñadas con chipsets entusiastas que soportan overclocking y máxima conectividad. Para la plataforma de Intel destacan las series Z (ej. Z790) y para la plataforma de AMD las series X (ej. X670).</li>
+                            <li><strong>Tarjeta Gráfica (GPU):</strong> Tarjetas dedicadas de nivel tope de línea como la serie NVIDIA RTX 4080 o 4090, o la serie AMD Radeon RX 7900 XT o 7900 XTX. Deben poseer como mínimo un volumen de 16 GB de VRAM (memoria de video dedicada) para gestionar texturas ultra pesadas en resoluciones exigentes.</li>
+                            <li><strong>Almacenamiento:</strong> Unidades de estado sólido de tipo SSD M.2 NVMe trabajando bajo protocolos PCIe 4.0 o el moderno PCIe 5.0, alcanzando tasas de velocidad de lectura superiores a los 10,000 MB/s. Se exige una capacidad de almacenamiento mínima de 2 TB.</li>
+                            <li><strong>Fuente de Poder (PSU):</strong> Fuentes de alimentación robustas y altamente eficientes de 850W, siendo lo ideal capacidades de 1000W o 1200W para dar soporte energético estable a las configuraciones con procesadores y gráficas demandantes.</li>
+                        </ul>
+                    </div>
+                </details>
+            `,
+
+
+            practicas: `<h2>Prácticas de Laboratorio</h2>
+                <p>Haz clic sobre cualquiera de las bitácoras para abrir el reporte de práctica en una nueva pestaña:</p>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Práctica 1: Componentes principales de un equipo de cómpuo</strong><br>
+                        <span style="color: #555; font-size: 14px;">Desarmado e identificación de componentes principales.</span><br>
+                        <a href="practicas/Practica1_LizethGarcia.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Reporte (PDF)</a>
+                    </td>
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Práctica 2: Procesadores de equipos de cómputo</strong><br>
+                        <span style="color: #555; font-size: 14px;">Investigación de caracterísiticas de los procesadores de los equipos vistos en laboratorio.</span><br>
+                        <a href="practicas/Practica2_LizethGarcia.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Reporte (PDF)</a>
+                    </td>
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Práctica 3: Memorias RAM de equipos de cómputo</strong><br>
+                        <span style="color: #555; font-size: 14px;">Retirado de memorias RAM de los equipos para observar cambios entre tener 64GB y no tener ninguna en los equipos de laboratorio.</span><br>
+                        <a href="practicas/Practica3_LizethGarcia.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Reporte (PDF)</a>
+                    </td>
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Práctica 4: Armado de equipo de cómputo</strong><br>
+                        <span style="color: #555; font-size: 14px;">Desarmado y armado de equipo de cómputo con la finalidad de que encendiera nuevamente.</span><br>
+                        <a href="practicas/Practica4_LizethGarcia.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Reporte (PDF)</a>
+                    </td>
+                </ul>`,
+
+
+            tareas: `<h2>Historial de Tareas</h2>
+                <p>Haz clic sobre cualquiera de las asignaciones para abrir el documento de investigación en una nueva pestaña:</p>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Tarea 1: Investigación de Procesadores</strong><br>
+                        <span style="color: #555; font-size: 14px;">Análisis comparativo de 10 modelos de Intel y 10 modelos de AMD.</span><br>
+                        <a href="tareas/Tarea_Procesadores.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Documento de Tarea (PDF)</a>
+                    </td>
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Tarea 2: Presentación Memorias RAM y Gamas</strong><br>
+                        <span style="color: #555; font-size: 14px;">Síntesis técnica sobre la evolución de tecnologías DDR3, DDR4, DDR5 y clasificación de equipos.</span><br>
+                        <a href="tareas/Memorias.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Documento de Tarea (PDF)</a>
+                    </td>
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Tarea 3: Investigación Gamas de Equipos</strong><br>
+                        <span style="color: #555; font-size: 14px;">Análisis detallado de cada gama de equipo de cómputo.</span><br>
+                        <a href="tareas/Gamas_LizethGarcia.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Documento de Tarea (PDF)</a>
+                    </td>
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Tarea 4: Diseño de Equipos de Cómputo</strong><br>
+                        <span style="color: #555; font-size: 14px;">Diseño por gama de equipos de cómputo.</span><br>
+                        <a href="tareas/Equipos_Computo_Gamas.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Documento de Tarea (PDF)</a>
+                    </td>
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>Tarea 5: Cotizaciones</strong><br>
+                        <span style="color: #555; font-size: 14px;">Cotizaciones local y de internet de equipos de cómputo.</span><br>
+                        <a href="tareas/Cotizaciones.pdf" target="_blank" style="color: #0066cc; font-weight: bold; text-decoration: none;">👁️ Ver Documento de Tarea (PDF)</a>
+                    </td>
+                </ul>
+            `};
+
+        function mostrarContenido(idSeccion, botonPresionado) {
+            document.getElementById('pantalla-contenido').innerHTML = baseDatos[idSeccion];
+            const botones = document.querySelectorAll('.boton-info');
+            botones.forEach(btn => btn.classList.remove('activo'));
+            botonPresionado.classList.add('activo');
+        }
+    </script>
+
+</body>
+</html>
